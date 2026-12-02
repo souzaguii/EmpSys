@@ -1796,123 +1796,124 @@ public final class main extends javax.swing.JFrame {
             vencimentoDAO vendao = new vencimentoDAO();
             List<String[]> lista = vendao.buscar();
 
-            if (!lista.isEmpty()) {
-
-                JTableHeader header = tbl.getTableHeader();
-
-                DefaultTableModel modelo = new DefaultTableModel();
-
-                modelo.addColumn("Cliente");
-                modelo.addColumn("Telefone");
-                modelo.addColumn("CPF");
-                modelo.addColumn("Acesso");
-                modelo.addColumn("Plano");
-                modelo.addColumn("Data");
-                modelo.addColumn("Vencimento");
-                modelo.addColumn("Detalhes");
-                modelo.addColumn("Ok");
-                modelo.addColumn("ID");
-
-                for (String[] row : lista) {
-
-                    Object[] rowData = new Object[10];
-
-                    Date date = formatterbanco.parse(row[5]);
-
-                    Date datecon = formatterbanco.parse(row[6]);
-
-                    rowData[0] = row[0];
-                    rowData[1] = row[1];
-                    rowData[2] = row[2];
-                    rowData[3] = row[3];
-                    rowData[4] = row[4];
-                    rowData[5] = formatter.format(date);
-                    rowData[6] = formatter.format(datecon);
-                    rowData[7] = (row[7] != null && !"".equals(row[7])) ? row[7] : "Sem Detalhes";
-                    rowData[8] = row[8];
-                    rowData[9] = row[9];
-
-                    modelo.addRow(rowData);
-
-                }
-
-                DefaultTableCellRenderer cellRenderer = new DefaultTableCellRenderer() {
-                    @Override
-                    public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
-
-                        try {
-                            Component component = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-
-                            component.setFont(fontmed(12));
-
-                            if (isSelected) {
-                                component.setBackground(table.getSelectionBackground());
-                                component.setForeground(table.getSelectionForeground());
-                            } else {
-                                Date dataatual = new Date();
-                                Date data = formatter.parse(table.getValueAt(row, 6).toString());
-
-                                int comparacao = dataatual.compareTo(data);
-
-                                if (comparacao > 0 && "0".equals(table.getValueAt(row, 8).toString())) {
-                                    component.setBackground(new Color(182, 222, 170));
-                                } else {
-                                    component.setBackground(new Color(241, 241, 241));
-                                }
-
-                                component.setForeground(Color.BLACK);
-                            }
-
-                            return component;
-
-                        } catch (ParseException ex) {
-                            Logger.getLogger(main.class.getName()).log(Level.SEVERE, null, ex);
-                        }
-
-                        return null;
-                    }
-
-                };
-
-                cellRenderer.setHorizontalAlignment(JLabel.CENTER);
-                cellRenderer.setForeground(Color.BLACK);
-                cellRenderer.setFont(fontmed(12));
-
-                header.setForeground(corforeazul);
-                header.setBackground(new Color(241, 241, 241));
-
-                header.setFont(fontbold(13));
-                header.setReorderingAllowed(false);
-
-                tbl.setModel(modelo);
-                tbl.setRowHeight(25);
-                tbl.setDefaultEditor(Object.class, null);
-                scr.getVerticalScrollBar().setValue(0);
-
-                for (int i = 0; i < tbl.getColumnCount(); i++) {
-                    tbl.getColumnModel().getColumn(i).setCellRenderer(cellRenderer);
-
-                }
-
-                tbl.getColumnModel().getColumn(8).setMinWidth(0);
-                tbl.getColumnModel().getColumn(8).setMaxWidth(0);
-                tbl.getColumnModel().getColumn(8).setWidth(0);
-
-                tbl.getColumnModel().getColumn(9).setMinWidth(0);
-                tbl.getColumnModel().getColumn(9).setMaxWidth(0);
-                tbl.getColumnModel().getColumn(9).setWidth(0);
-
-                tbl.setVisible(true);
-                scr.setVisible(true);
-
-            } else {
+            if (lista.isEmpty()) {
                 return false;
             }
 
+            DefaultTableModel modelo = new DefaultTableModel(
+                    new Object[]{
+                        "Cliente", "Telefone", "CPF", "Acesso",
+                        "Plano", "Data", "Vencimento",
+                        "Detalhes", "Ok", "ID"
+                    }, 0
+            );
+
+            // HashSet para guardar as linhas verdes
+            Set<Integer> linhasVerdes = new HashSet<>();
+
+            Date dataatual = new Date();
+
+            for (int i = 0; i < lista.size(); i++) {
+
+                String[] row = lista.get(i);
+
+                Date date = formatterbanco.parse(row[5]);
+                Date datecon = formatterbanco.parse(row[6]);
+
+                // Calcula antes de carregar na tabela
+                if (dataatual.after(datecon) && "0".equals(row[8])) {
+                    linhasVerdes.add(i);
+                }
+
+                modelo.addRow(new Object[]{
+                    row[0],
+                    row[1],
+                    row[2],
+                    row[3],
+                    row[4],
+                    formatter.format(date),
+                    formatter.format(datecon),
+                    (row[7] != null && !row[7].isEmpty())
+                    ? row[7] : "Sem Detalhes",
+                    row[8],
+                    row[9]
+                });
+            }
+
+            // Renderizador simples e rápido
+            DefaultTableCellRenderer renderer = new DefaultTableCellRenderer() {
+
+                @Override
+                public Component getTableCellRendererComponent(
+                        JTable table, Object value,
+                        boolean isSelected, boolean hasFocus,
+                        int row, int column) {
+
+                    super.getTableCellRendererComponent(
+                            table, value, isSelected, hasFocus, row, column);
+
+                    if (isSelected) {
+
+                        setBackground(table.getSelectionBackground());
+                        setForeground(table.getSelectionForeground());
+
+                    } else {
+
+                        setBackground(linhasVerdes.contains(
+                                table.convertRowIndexToModel(row))
+                                ? new Color(182, 222, 170)
+                                : new Color(241, 241, 241));
+
+                        setForeground(Color.BLACK);
+                    }
+
+                    return this;
+                }
+            };
+
+            renderer.setHorizontalAlignment(JLabel.CENTER);
+            renderer.setFont(fontmed(12));
+            renderer.setBackground(new Color(241, 241, 241));
+            renderer.setForeground(Color.BLACK);
+
+            tbl.setModel(modelo);
+            tbl.setRowHeight(25);
+            tbl.setFont(fontmed(11));
+            tbl.setDefaultEditor(Object.class, null);
+            tbl.setAutoCreateRowSorter(false);
+
+            for (int i = 0; i < tbl.getColumnCount(); i++) {
+                tbl.getColumnModel().getColumn(i).setCellRenderer(renderer);
+            }
+
+            JTableHeader header = tbl.getTableHeader();
+
+            header.setForeground(corforeazul);
+            header.setBackground(new Color(241, 241, 241));
+            header.setFont(fontbold(13));
+            header.setReorderingAllowed(false);
+
+            // Ocultar OK e ID
+            for (int i = 8; i <= 9; i++) {
+                tbl.getColumnModel().getColumn(i).setMinWidth(0);
+                tbl.getColumnModel().getColumn(i).setMaxWidth(0);
+                tbl.getColumnModel().getColumn(i).setPreferredWidth(0);
+            }
+
+            scr.getVerticalScrollBar().setValue(0);
+
+            tbl.setVisible(true);
+            scr.setVisible(true);
+
+            return true;
+
         } catch (SQLException | ParseException ex) {
-            Logger.getLogger(main.class.getName()).log(Level.SEVERE, null, ex);
+
+            Logger.getLogger(main.class.getName())
+                    .log(Level.SEVERE, null, ex);
+
+            return false;
         }
-        return true;
     }
 
     private boolean tabelavencimentopa(JTable tbl, JScrollPane scr, vencimento ve) {
@@ -1922,122 +1923,130 @@ public final class main extends javax.swing.JFrame {
             vencimentoDAO vendao = new vencimentoDAO();
             List<String[]> lista = vendao.buscarpa(ve);
 
-            if (!lista.isEmpty()) {
-
-                JTableHeader header = tbl.getTableHeader();
-
-                DefaultTableModel modelo = new DefaultTableModel();
-
-                modelo.addColumn("Cliente");
-                modelo.addColumn("Telefone");
-                modelo.addColumn("CPF");
-                modelo.addColumn("Acesso");
-                modelo.addColumn("Plano");
-                modelo.addColumn("Data");
-                modelo.addColumn("Vencimento");
-                modelo.addColumn("Detalhes");
-                modelo.addColumn("Ok");
-                modelo.addColumn("ID");
-
-                for (String[] row : lista) {
-
-                    Object[] rowData = new Object[10];
-
-                    Date date = formatterbanco.parse(row[5]);
-
-                    Date datecon = formatterbanco.parse(row[6]);
-
-                    rowData[0] = row[0];
-                    rowData[1] = row[1];
-                    rowData[2] = row[2];
-                    rowData[3] = row[3];
-                    rowData[4] = row[4];
-                    rowData[5] = formatter.format(date);
-                    rowData[6] = formatter.format(datecon);
-                    rowData[7] = (row[7] != null && !"".equals(row[7])) ? row[7] : "Sem Detalhes";
-                    rowData[8] = row[8];
-                    rowData[9] = row[9];
-
-                    modelo.addRow(rowData);
-
-                }
-
-                DefaultTableCellRenderer cellRenderer = new DefaultTableCellRenderer() {
-                    @Override
-                    public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
-
-                        try {
-                            Component component = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-
-                            component.setFont(fontmed(12));
-
-                            if (isSelected) {
-                                component.setBackground(table.getSelectionBackground());
-                                component.setForeground(table.getSelectionForeground());
-                            } else {
-                                Date dataatual = new Date();
-                                Date data = formatter.parse(table.getValueAt(row, 6).toString());
-
-                                int comparacao = dataatual.compareTo(data);
-
-                                if (comparacao > 0 && "0".equals(table.getValueAt(row, 8).toString())) {
-                                    component.setBackground(new Color(182, 222, 170));
-                                } else {
-                                    component.setBackground(new Color(241, 241, 241));
-                                }
-
-                                component.setForeground(Color.BLACK);
-                            }
-
-                            return component;
-
-                        } catch (ParseException ex) {
-                            Logger.getLogger(main.class.getName()).log(Level.SEVERE, null, ex);
-                        }
-
-                        return null;
-                    }
-
-                };
-
-                cellRenderer.setHorizontalAlignment(JLabel.CENTER);
-                cellRenderer.setForeground(Color.BLACK);
-                cellRenderer.setFont(fontmed(12));
-
-                header.setForeground(corforeazul);
-                header.setBackground(new Color(241, 241, 241));
-
-                header.setFont(fontbold(13));
-                header.setReorderingAllowed(false);
-
-                tbl.setModel(modelo);
-                tbl.setRowHeight(25);
-                tbl.setDefaultEditor(Object.class, null);
-                scr.getVerticalScrollBar().setValue(0);
-
-                for (int i = 0; i < tbl.getColumnCount(); i++) {
-                    tbl.getColumnModel().getColumn(i).setCellRenderer(cellRenderer);
-                }
-
-                tbl.getColumnModel().getColumn(8).setMinWidth(0);
-                tbl.getColumnModel().getColumn(8).setMaxWidth(0);
-                tbl.getColumnModel().getColumn(8).setWidth(0);
-
-                tbl.getColumnModel().getColumn(9).setMinWidth(0);
-                tbl.getColumnModel().getColumn(9).setMaxWidth(0);
-                tbl.getColumnModel().getColumn(9).setWidth(0);
-
-                tbl.setVisible(true);
-                scr.setVisible(true);
-
-            } else {
+            if (lista.isEmpty()) {
                 return false;
             }
 
+            JTableHeader header = tbl.getTableHeader();
+
+            DefaultTableModel modelo = new DefaultTableModel();
+
+            modelo.addColumn("Cliente");
+            modelo.addColumn("Telefone");
+            modelo.addColumn("CPF");
+            modelo.addColumn("Acesso");
+            modelo.addColumn("Plano");
+            modelo.addColumn("Data");
+            modelo.addColumn("Vencimento");
+            modelo.addColumn("Detalhes");
+            modelo.addColumn("Ok");
+            modelo.addColumn("ID");
+
+            // HashSet com as linhas verdes
+            Set<Integer> linhasVerdes = new HashSet<>();
+
+            Date dataatual = new Date();
+
+            for (int i = 0; i < lista.size(); i++) {
+
+                String[] row = lista.get(i);
+
+                Object[] rowData = new Object[10];
+
+                Date date = formatterbanco.parse(row[5]);
+                Date datecon = formatterbanco.parse(row[6]);
+
+                if (dataatual.after(datecon) && "0".equals(row[8])) {
+                    linhasVerdes.add(i);
+                }
+
+                rowData[0] = row[0];
+                rowData[1] = row[1];
+                rowData[2] = row[2];
+                rowData[3] = row[3];
+                rowData[4] = row[4];
+                rowData[5] = formatter.format(date);
+                rowData[6] = formatter.format(datecon);
+                rowData[7] = (row[7] != null && !"".equals(row[7]))
+                        ? row[7] : "Sem Detalhes";
+                rowData[8] = row[8];
+                rowData[9] = row[9];
+
+                modelo.addRow(rowData);
+            }
+
+            // Renderizador igual ao primeiro
+            DefaultTableCellRenderer cellRenderer = new DefaultTableCellRenderer() {
+
+                @Override
+                public Component getTableCellRendererComponent(
+                        JTable table, Object value,
+                        boolean isSelected, boolean hasFocus,
+                        int row, int column) {
+
+                    Component component = super.getTableCellRendererComponent(
+                            table, value, isSelected, hasFocus, row, column);
+
+                    if (isSelected) {
+
+                        component.setBackground(table.getSelectionBackground());
+                        component.setForeground(table.getSelectionForeground());
+
+                    } else {
+
+                        if (linhasVerdes.contains(row)) {
+                            component.setBackground(new Color(182, 222, 170));
+                        } else {
+                            component.setBackground(new Color(241, 241, 241));
+                        }
+
+                        component.setForeground(Color.BLACK);
+                    }
+
+                    return component;
+                }
+            };
+
+            cellRenderer.setHorizontalAlignment(JLabel.CENTER);
+            cellRenderer.setForeground(Color.BLACK);
+            cellRenderer.setBackground(new Color(241, 241, 241));
+            cellRenderer.setFont(fontmed(12));
+
+            header.setForeground(corforeazul);
+            header.setBackground(new Color(241, 241, 241));
+            header.setFont(fontbold(13));
+            header.setReorderingAllowed(false);
+
+            tbl.setModel(modelo);
+            tbl.setRowHeight(25);
+            tbl.setDefaultEditor(Object.class, null);
+
+            for (int i = 0; i < tbl.getColumnCount(); i++) {
+                tbl.getColumnModel().getColumn(i).setCellRenderer(cellRenderer);
+            }
+
+            // Oculta OK
+            tbl.getColumnModel().getColumn(8).setMinWidth(0);
+            tbl.getColumnModel().getColumn(8).setMaxWidth(0);
+            tbl.getColumnModel().getColumn(8).setWidth(0);
+
+            // Oculta ID
+            tbl.getColumnModel().getColumn(9).setMinWidth(0);
+            tbl.getColumnModel().getColumn(9).setMaxWidth(0);
+            tbl.getColumnModel().getColumn(9).setWidth(0);
+
+            scr.getVerticalScrollBar().setValue(0);
+
+            tbl.setVisible(true);
+            scr.setVisible(true);
+
+            return true;
+
         } catch (SQLException | ParseException ex) {
+
             Logger.getLogger(main.class.getName()).log(Level.SEVERE, null, ex);
+            return false;
         }
-        return true;
     }
 
     private boolean tabelagerenciardespezas(JTable tbl, JScrollPane scr) {
@@ -3137,6 +3146,8 @@ public final class main extends javax.swing.JFrame {
         chkCarMas = new javax.swing.JRadioButton();
         chkBolMas = new javax.swing.JRadioButton();
         lblConMas = new javax.swing.JTextArea();
+        txtGerado = new javax.swing.JTextField();
+        txtContratoGerado = new javax.swing.JTextField();
         pnlOs = new javax.swing.JPanel();
         lblNovaEntradaItens6 = new javax.swing.JLabel();
         btnGerOs = new javax.swing.JButton();
@@ -7227,6 +7238,11 @@ public final class main extends javax.swing.JFrame {
         lblConMas.setBounds(80, 430, 430, 30);
         lblConMas.getAccessibleContext().setAccessibleName("");
 
+        pnlMas.add(txtGerado);
+        txtGerado.setBounds(420, 460, 64, 22);
+        pnlMas.add(txtContratoGerado);
+        txtContratoGerado.setBounds(340, 460, 64, 22);
+
         pnlPrincipal.add(pnlMas, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 1200, 510));
 
         pnlOs.setBackground(new java.awt.Color(241, 241, 241));
@@ -9713,7 +9729,10 @@ public final class main extends javax.swing.JFrame {
         rbtnAtiMas.setSelected(true);
 
         lblConMas.setVisible(false);
-
+        txtGerado.setVisible(false);
+        txtGerado.setText("0");
+        txtContratoGerado.setVisible(false);
+        txtContratoGerado.setText("0");
         txtAreMas.setText(null);
 
         btnCopMas.setVisible(false);
@@ -11035,160 +11054,159 @@ public final class main extends javax.swing.JFrame {
 
                 if (!(rbtnVenCadEnt.isSelected() && tblSelIteCadEnt.getRowCount() == 0)) {
 
-                    if (!(rbtnTroPreCadEnt.isEnabled() && !rbtnTroPreCadEnt.isSelected()) || !(rbtnTroPlaCadEnt.isEnabled() && !rbtnTroPlaCadEnt.isSelected())) {
+//                  if (!(rbtnTroPreCadEnt.isEnabled() && !rbtnTroPreCadEnt.isSelected()) || !(rbtnTroPlaCadEnt.isEnabled() && !rbtnTroPlaCadEnt.isSelected())) {
+                    if (!(cmbSerCadEnt.getSelectedIndex() == 0 && (rbtnAssCadEnt.isSelected() || rbtnSerCadEnt.isSelected()))) {
 
-                        if (!(cmbSerCadEnt.getSelectedIndex() == 0 && (rbtnAssCadEnt.isSelected() || rbtnSerCadEnt.isSelected()))) {
+                        try {
 
-                            try {
+                            int idser = 0;
+                            int idpagamento = 1;
+                            double preco = Double.parseDouble(txtPreCadEnt.getText().replace(".", "").replace(",", "."));
 
-                                int idser = 0;
-                                int idpagamento = 1;
-                                double preco = Double.parseDouble(txtPreCadEnt.getText().replace(".", "").replace(",", "."));
+                            if (rbtnCarCadEnt.isSelected()) {
 
-                                if (rbtnCarCadEnt.isSelected()) {
+                                if (rbtnDebCadEnt.isSelected()) {
 
-                                    if (rbtnDebCadEnt.isSelected()) {
+                                    preco = preco - (preco * juros(0) / 100);
 
-                                        preco = preco - (preco * juros(0) / 100);
+                                } else if (rbtnCreCadEnt.isSelected()) {
 
-                                    } else if (rbtnCreCadEnt.isSelected()) {
-
-                                        switch ((int) spnParCadEnt.getValue()) {
-                                            case 1:
-                                                preco = preco - (preco * juros(1) / 100);
-                                                break;
-                                            case 2:
-                                                preco = preco - (preco * juros(2) / 100);
-                                                break;
-                                            case 3:
-                                                preco = preco - (preco * juros(3) / 100);
-                                                break;
-                                            case 4:
-                                                preco = preco - (preco * juros(4) / 100);
-                                                break;
-                                            case 5:
-                                                preco = preco - (preco * juros(5) / 100);
-                                                break;
-                                            case 6:
-                                                preco = preco - (preco * juros(6) / 100);
-                                                break;
-                                            case 7:
-                                                preco = preco - (preco * juros(7) / 100);
-                                                break;
-                                            case 8:
-                                                preco = preco - (preco * juros(8) / 100);
-                                                break;
-                                            case 9:
-                                                preco = preco - (preco * juros(9) / 100);
-                                                break;
-                                            case 10:
-                                                preco = preco - (preco * juros(10) / 100);
-                                                break;
-                                            case 11:
-                                                preco = preco - (preco * juros(11) / 100);
-                                                break;
-                                            case 12:
-                                                preco = preco - (preco * juros(12) / 100);
-                                                break;
-                                            default:
-                                                break;
-                                        }
-
+                                    switch ((int) spnParCadEnt.getValue()) {
+                                        case 1:
+                                            preco = preco - (preco * juros(1) / 100);
+                                            break;
+                                        case 2:
+                                            preco = preco - (preco * juros(2) / 100);
+                                            break;
+                                        case 3:
+                                            preco = preco - (preco * juros(3) / 100);
+                                            break;
+                                        case 4:
+                                            preco = preco - (preco * juros(4) / 100);
+                                            break;
+                                        case 5:
+                                            preco = preco - (preco * juros(5) / 100);
+                                            break;
+                                        case 6:
+                                            preco = preco - (preco * juros(6) / 100);
+                                            break;
+                                        case 7:
+                                            preco = preco - (preco * juros(7) / 100);
+                                            break;
+                                        case 8:
+                                            preco = preco - (preco * juros(8) / 100);
+                                            break;
+                                        case 9:
+                                            preco = preco - (preco * juros(9) / 100);
+                                            break;
+                                        case 10:
+                                            preco = preco - (preco * juros(10) / 100);
+                                            break;
+                                        case 11:
+                                            preco = preco - (preco * juros(11) / 100);
+                                            break;
+                                        case 12:
+                                            preco = preco - (preco * juros(12) / 100);
+                                            break;
+                                        default:
+                                            break;
                                     }
 
                                 }
 
-                                if (rbtnCarCadEnt.isSelected()) {
-                                    idpagamento = 2;
-                                } else if (rbtnPixCadEnt.isSelected()) {
-                                    idpagamento = 3;
-                                }
+                            }
 
-                                if (cmbSerCadEnt.getSelectedIndex() != 0) {
-                                    itens selectedItem = (itens) cmbSerCadEnt.getSelectedItem();
-                                    idser = selectedItem.getId();
-                                }
+                            if (rbtnCarCadEnt.isSelected()) {
+                                idpagamento = 2;
+                            } else if (rbtnPixCadEnt.isSelected()) {
+                                idpagamento = 3;
+                            }
 
-                                if (tblSelIteCadEnt.getRowCount() != 0) {
+                            if (cmbSerCadEnt.getSelectedIndex() != 0) {
+                                itens selectedItem = (itens) cmbSerCadEnt.getSelectedItem();
+                                idser = selectedItem.getId();
+                            }
 
-                                    for (int i = 1; i <= tblSelIteCadEnt.getRowCount(); i++) {
+                            if (tblSelIteCadEnt.getRowCount() != 0) {
 
-                                        entrada en = new entrada();
-                                        entradaDAO endao = new entradaDAO();
-
-                                        en.setCodigo(txtCodCadEnt.getText());
-                                        en.setData(formatterbanco.format(((formatter.parse(txtDatCadEnt.getText())))));
-                                        en.setPreco(preco);
-                                        en.setDetalhes(txtDetCadEnt.getText());
-                                        en.setFormapagamento(idpagamento);
-
-                                        if (rbtnSerCadEnt.isSelected()) {
-
-                                            en.setIdtiposervico(idser);
-                                            en.setIdestoque(Integer.parseInt(tblSelIteCadEnt.getValueAt(i - 1, 1).toString()));
-                                            en.setQuantidade(Integer.parseInt(tblSelIteCadEnt.getValueAt(i - 1, 0).toString()));
-
-                                            endao.inserir(en, 1);
-
-                                        } else if (rbtnVenCadEnt.isSelected()) {
-
-                                            en.setIdestoque(Integer.parseInt(tblSelIteCadEnt.getValueAt(i - 1, 1).toString()));
-                                            en.setQuantidade(Integer.parseInt(tblSelIteCadEnt.getValueAt(i - 1, 0).toString()));
-
-                                            endao.inserir(en, 2);
-                                        }
-
-                                    }
-
-                                } else {
+                                for (int i = 1; i <= tblSelIteCadEnt.getRowCount(); i++) {
 
                                     entrada en = new entrada();
                                     entradaDAO endao = new entradaDAO();
 
                                     en.setCodigo(txtCodCadEnt.getText());
-                                    en.setData(formatterbanco.format((formatter.parse(txtDatCadEnt.getText()))));
+                                    en.setData(formatterbanco.format(((formatter.parse(txtDatCadEnt.getText())))));
                                     en.setPreco(preco);
                                     en.setDetalhes(txtDetCadEnt.getText());
-                                    en.setIdtiposervico(idser);
-                                    en.setIdestoque(1);
                                     en.setFormapagamento(idpagamento);
 
                                     if (rbtnSerCadEnt.isSelected()) {
 
+                                        en.setIdtiposervico(idser);
+                                        en.setIdestoque(Integer.parseInt(tblSelIteCadEnt.getValueAt(i - 1, 1).toString()));
+                                        en.setQuantidade(Integer.parseInt(tblSelIteCadEnt.getValueAt(i - 1, 0).toString()));
+
                                         endao.inserir(en, 1);
 
-                                    } else if (rbtnAssCadEnt.isSelected()) {
+                                    } else if (rbtnVenCadEnt.isSelected()) {
 
-                                        en.setCliente(txtCliCadEnt.getText());
-                                        en.setCusto((!txtCusCadEnt.getText().isEmpty()) ? Double.valueOf(txtCusCadEnt.getText().replace(".", "").replace(",", ".")) : null);
-                                        en.setFornecedor(txtForCadEnt.getText());
+                                        en.setIdestoque(Integer.parseInt(tblSelIteCadEnt.getValueAt(i - 1, 1).toString()));
+                                        en.setQuantidade(Integer.parseInt(tblSelIteCadEnt.getValueAt(i - 1, 0).toString()));
 
-                                        endao.inserir(en, 3);
-
+                                        endao.inserir(en, 2);
                                     }
 
                                 }
 
-                                //INSERIR CONTADOR DE TROCAS 
-                                if (cmbSerCadEnt.isEnabled()) {
-                                    itens selectedItem = (itens) cmbSerCadEnt.getSelectedItem();
+                            } else {
 
-                                    String textoSelecionado = selectedItem.getDescricao();
+                                entrada en = new entrada();
+                                entradaDAO endao = new entradaDAO();
 
-                                    if (textoSelecionado.equals("Ativação Pré") || textoSelecionado.equals("Ativação Naked")) {
+                                en.setCodigo(txtCodCadEnt.getText());
+                                en.setData(formatterbanco.format((formatter.parse(txtDatCadEnt.getText()))));
+                                en.setPreco(preco);
+                                en.setDetalhes(txtDetCadEnt.getText());
+                                en.setIdtiposervico(idser);
+                                en.setIdestoque(1);
+                                en.setFormapagamento(idpagamento);
 
-                                        planosdiaDAO pddao = new planosdiaDAO();
-                                        pddao.zerar();
+                                if (rbtnSerCadEnt.isSelected()) {
 
-                                        if (rbtnTroPreCadEnt.isSelected()) {
-                                            pddao.adicionar(3);
-                                        } else {
-                                            pddao.adicionar(4);
-                                        }
+                                    endao.inserir(en, 1);
 
+                                } else if (rbtnAssCadEnt.isSelected()) {
+
+                                    en.setCliente(txtCliCadEnt.getText());
+                                    en.setCusto((!txtCusCadEnt.getText().isEmpty()) ? Double.valueOf(txtCusCadEnt.getText().replace(".", "").replace(",", ".")) : null);
+                                    en.setFornecedor(txtForCadEnt.getText());
+
+                                    endao.inserir(en, 3);
+
+                                }
+
+                            }
+
+                            //INSERIR CONTADOR DE TROCAS 
+                            if (cmbSerCadEnt.isEnabled()) {
+                                itens selectedItem = (itens) cmbSerCadEnt.getSelectedItem();
+
+                                String textoSelecionado = selectedItem.getDescricao();
+
+                                if (textoSelecionado.equals("Ativação Pré") || textoSelecionado.equals("Ativação Naked")) {
+
+                                    planosdiaDAO pddao = new planosdiaDAO();
+                                    pddao.zerar();
+
+                                    if (rbtnTroPreCadEnt.isSelected()) {
+                                        pddao.adicionar(3);
+                                    } else {
+                                        pddao.adicionar(4);
                                     }
 
                                 }
+
+                            }
 
 //                                 if (cmbSerCadEnt.isEnabled()) {
 //                                    itens selectedItem = (itens) cmbSerCadEnt.getSelectedItem();
@@ -11209,29 +11227,28 @@ public final class main extends javax.swing.JFrame {
 //                                    }
 //
 //                                }
-                                JOptionPane.showMessageDialog(null, "Entrada feita com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+                            JOptionPane.showMessageDialog(null, "Entrada feita com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
 
-                                DefaultTableModel model = (DefaultTableModel) tblSelIteCadEnt.getModel();
-                                model.setRowCount(0);
-                                DefaultTableModel model1 = (DefaultTableModel) tblEstIteCadEnt.getModel();
-                                model1.setRowCount(0);
+                            DefaultTableModel model = (DefaultTableModel) tblSelIteCadEnt.getModel();
+                            model.setRowCount(0);
+                            DefaultTableModel model1 = (DefaultTableModel) tblEstIteCadEnt.getModel();
+                            model1.setRowCount(0);
 
-                                pnlCadEnt.setVisible(false);
-                                pnlContent.setVisible(true);
+                            pnlCadEnt.setVisible(false);
+                            pnlContent.setVisible(true);
 
-                            } catch (SQLException | ParseException ex) {
-                                Logger.getLogger(main.class
-                                        .getName()).log(Level.SEVERE, null, ex);
-                            }
-
-                        } else {
-                            JOptionPane.showMessageDialog(null, "Selecione o serviço!", "Atenção", JOptionPane.INFORMATION_MESSAGE);
+                        } catch (SQLException | ParseException ex) {
+                            Logger.getLogger(main.class
+                                    .getName()).log(Level.SEVERE, null, ex);
                         }
 
                     } else {
-                        JOptionPane.showMessageDialog(null, "Selecione o tipo de troca de chip!", "Atenção", JOptionPane.INFORMATION_MESSAGE);
+                        JOptionPane.showMessageDialog(null, "Selecione o serviço!", "Atenção", JOptionPane.INFORMATION_MESSAGE);
                     }
 
+//                  } else {
+//                        JOptionPane.showMessageDialog(null, "Selecione o tipo de troca de chip!", "Atenção", JOptionPane.INFORMATION_MESSAGE);
+//                  }
                 } else {
                     JOptionPane.showMessageDialog(null, "Selecione os ítem do estoque!", "Atenção", JOptionPane.INFORMATION_MESSAGE);
                 }
@@ -11661,6 +11678,9 @@ public final class main extends javax.swing.JFrame {
 
         btnIteCadEnt.setEnabled(false);
         btnSalCadEnt.setEnabled(false);
+
+        rbtnTroPreCadEnt.setVisible(false);
+        rbtnTroPlaCadEnt.setVisible(false);
 
         //TELA ESCOLHER PRODUTO
         btnGroup2.clearSelection();
@@ -12953,6 +12973,8 @@ public final class main extends javax.swing.JFrame {
         StringSelection selecao = new StringSelection(texto);
 
         clipboard.setContents(selecao, null);
+
+        txtGerado.setText("1");
     }//GEN-LAST:event_btnCopMasMouseReleased
 
     private void btnCopMasMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnCopMasMouseEntered
@@ -15930,73 +15952,96 @@ public final class main extends javax.swing.JFrame {
 
         } else {
 
-            int resp = JOptionPane.showOptionDialog(null, "Tem certeza que deseja cadastrar o plano?", "Cadastrar Plano", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, new String[]{"Sim", "Não"}, "Sim");
+            int respcontrato;
+            int respcopiado;
 
-            if (resp == JOptionPane.YES_OPTION) {
+            if (txtGerado.getText().equals("0")) {
+                respcopiado = JOptionPane.showOptionDialog(null, "Máscara não copiada, deseja continuar?", "Cadastrar Plano", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, new String[]{"Sim", "Não"}, "Sim");
+            } else {
+                respcopiado = JOptionPane.YES_OPTION;
+            }
 
-                try {
+            if (txtContratoGerado.getText().equals("0") && respcopiado == JOptionPane.YES_OPTION) {
+                respcontrato = JOptionPane.showOptionDialog(null, "Contrato não renomeado, deseja continuar?", "Cadastrar Plano", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, new String[]{"Sim", "Não"}, "Sim");
+            } else {
+                respcontrato = JOptionPane.YES_OPTION;
+            }
 
-                    vencimento ve = new vencimento();
-                    vencimentoDAO vedao = new vencimentoDAO();
+            if (respcopiado == JOptionPane.YES_OPTION && respcontrato == JOptionPane.YES_OPTION) {
 
-                    ve.setCliente(txtNomMas.getText());
-                    ve.setCpf(txtCpfMas.getText());
-                    ve.setVencimento(formatterbanco.format(((formatter.parse(txtVenMas.getText())))));
-                    ve.setTelefone(txtNumConMas.getText());
-                    if (txtNumPorMas.getText().isEmpty()) {
-                        ve.setAcesso(txtNumAceMas.getText());
-                    } else {
-                        ve.setAcesso(txtNumPorMas.getText());
+                int resp = JOptionPane.showOptionDialog(null, "Tem certeza que deseja cadastrar o plano?", "Cadastrar Plano", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, new String[]{"Sim", "Não"}, "Sim");
+
+                if (resp == JOptionPane.YES_OPTION) {
+
+                    try {
+
+                        vencimento ve = new vencimento();
+                        vencimentoDAO vedao = new vencimentoDAO();
+
+                        ve.setCliente(txtNomMas.getText());
+                        ve.setCpf(txtCpfMas.getText());
+                        ve.setVencimento(formatterbanco.format(((formatter.parse(txtVenMas.getText())))));
+                        ve.setTelefone(txtNumConMas.getText());
+                        if (txtNumPorMas.getText().isEmpty()) {
+                            ve.setAcesso(txtNumAceMas.getText());
+                        } else {
+                            ve.setAcesso(txtNumPorMas.getText());
+                        }
+
+                        ve.setPlano(txtPlaMas.getText());
+                        ve.setDetalhes(txtDetMas.getText());
+                        ve.setData(formatterbanco.format(new Date()));
+
+                        vedao.inserir(ve, "0");
+
+                        int resp1 = JOptionPane.showOptionDialog(null, "Plano cadastrado com sucesso! Deseja adicionar outro plano para o mesmo cliente?", "Sucesso", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, new String[]{"Sim", "Não"}, "Sim");
+
+                        if (resp1 == JOptionPane.YES_OPTION) {
+
+                            txtNumAceMas.setText(null);
+                            txtNumPorMas.setText(null);
+                            txtPlaMas.setText(null);
+                            txtVenMas.setText(null);
+                            txtDetMas.setText(null);
+
+                            lblNumAceMas.setLocation(340, 210);
+                            lblNumPorMas.setLocation(340, 260);
+                            lblPlaMas.setLocation(340, 310);
+                            lblDetMas.setLocation(340, 360);
+                            lblVenMas.setLocation(80, 260);
+
+                            chkMelMas.setSelected(false);
+                            chkAppMas.setSelected(false);
+                            chkBolMas.setSelected(true);
+                            rbtnAtiMas.setSelected(true);
+
+                            txtAreMas.setText(null);
+
+                            btnCopMas.setVisible(false);
+
+                            txtGerado.setText("0");
+                            txtContratoGerado.setText("0");
+
+                        } else {
+
+                            DefaultTableModel model = (DefaultTableModel) tblVen.getModel();
+                            model.setRowCount(0);
+
+                            pnlMas.setVisible(false);
+                            pnlContent.setVisible(true);
+
+                        }
+
+                    } catch (SQLException | ParseException ex) {
+                        Logger.getLogger(main.class.getName()).log(Level.SEVERE, null, ex);
                     }
 
-                    ve.setPlano(txtPlaMas.getText());
-                    ve.setDetalhes(txtDetMas.getText());
-                    ve.setData(formatterbanco.format(new Date()));
-
-                    vedao.inserir(ve, "0");
-
-                    int resp1 = JOptionPane.showOptionDialog(null, "Plano cadastrado com sucesso! Deseja adicionar outro plano para o mesmo cliente?", "Sucesso", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, new String[]{"Sim", "Não"}, "Sim");
-
-                    if (resp1 == JOptionPane.YES_OPTION) {
-
-                        txtNumAceMas.setText(null);
-                        txtNumPorMas.setText(null);
-                        txtPlaMas.setText(null);
-                        txtVenMas.setText(null);
-                        txtDetMas.setText(null);
-
-                        lblNumAceMas.setLocation(340, 210);
-                        lblNumPorMas.setLocation(340, 260);
-                        lblPlaMas.setLocation(340, 310);
-                        lblDetMas.setLocation(340, 360);
-                        lblVenMas.setLocation(80, 260);
-
-                        chkMelMas.setSelected(false);
-                        chkAppMas.setSelected(false);
-                        chkBolMas.setSelected(true);
-                        rbtnAtiMas.setSelected(true);
-
-                        txtAreMas.setText(null);
-
-                        btnCopMas.setVisible(false);
-
-                    } else {
-
-                        DefaultTableModel model = (DefaultTableModel) tblVen.getModel();
-                        model.setRowCount(0);
-
-                        pnlMas.setVisible(false);
-                        pnlContent.setVisible(true);
-
-                    }
-
-                } catch (SQLException | ParseException ex) {
-                    Logger.getLogger(main.class.getName()).log(Level.SEVERE, null, ex);
                 }
 
             }
 
         }
+
     }//GEN-LAST:event_btnVenMasActionPerformed
 
     private void btnAfaPriMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAfaPriMouseEntered
@@ -17728,6 +17773,7 @@ public final class main extends javax.swing.JFrame {
 
     private void btnConMasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConMasActionPerformed
         copiarcontrato();
+        txtContratoGerado.setText("1");
     }//GEN-LAST:event_btnConMasActionPerformed
 
     private void tblVarCorCadEstMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblVarCorCadEstMouseClicked
@@ -18773,6 +18819,7 @@ public final class main extends javax.swing.JFrame {
     private javax.swing.JTextField txtCliGerEnt;
     private javax.swing.JTextField txtCliOs;
     private javax.swing.JTextField txtCodCadEnt;
+    private javax.swing.JTextField txtContratoGerado;
     private javax.swing.JTextField txtCor1GerEst;
     private javax.swing.JTextField txtCorCadEst;
     private javax.swing.JTextField txtCorGerEst;
@@ -18806,6 +18853,7 @@ public final class main extends javax.swing.JFrame {
     private javax.swing.JTextField txtEquOs;
     private javax.swing.JTextField txtForCadEnt;
     private javax.swing.JTextField txtForGerEnt;
+    private javax.swing.JTextField txtGerado;
     private javax.swing.JTextField txtLoc1GerEst;
     private javax.swing.JTextField txtLocCadEst;
     private javax.swing.JTextField txtLocGerEst;
