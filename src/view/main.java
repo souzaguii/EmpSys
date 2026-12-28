@@ -3141,6 +3141,7 @@ public final class main extends javax.swing.JFrame {
         pnlMas = new javax.swing.JPanel();
         lblNovaEntradaItens10 = new javax.swing.JLabel();
         chkAppMas = new javax.swing.JCheckBox();
+        chkEmaMas = new javax.swing.JCheckBox();
         chkMelMas = new javax.swing.JCheckBox();
         btnConMas = new javax.swing.JButton();
         btnVenMas = new javax.swing.JButton();
@@ -3179,12 +3180,18 @@ public final class main extends javax.swing.JFrame {
         sepDesGerTipSer9 = new javax.swing.JSeparator();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtAreMas = new javax.swing.JTextArea();
+        rbtnGuiMas = new javax.swing.JRadioButton();
+        rbtnFerMas = new javax.swing.JRadioButton();
         chkDebMas = new javax.swing.JRadioButton();
         chkCarMas = new javax.swing.JRadioButton();
         chkBolMas = new javax.swing.JRadioButton();
         lblConMas = new javax.swing.JTextArea();
         txtGerado = new javax.swing.JTextField();
         txtContratoGerado = new javax.swing.JTextField();
+        rbtnSurMas = new javax.swing.JRadioButton();
+        rbtnAlgMas = new javax.swing.JRadioButton();
+        rbtnClaMas = new javax.swing.JRadioButton();
+        rbtnVivMas = new javax.swing.JRadioButton();
         pnlOs = new javax.swing.JPanel();
         lblNovaEntradaItens6 = new javax.swing.JLabel();
         btnGerOs = new javax.swing.JButton();
@@ -6831,14 +6838,26 @@ public final class main extends javax.swing.JFrame {
         chkAppMas.setForeground(new java.awt.Color(10, 60, 133));
         chkAppMas.setText("APP MEU TIM");
         pnlMas.add(chkAppMas);
-        chkAppMas.setBounds(570, 360, 150, 20);
+        chkAppMas.setBounds(660, 390, 150, 20);
+
+        chkMelMas.setVisible(false);
+        chkEmaMas.setFont(fontmed(12));
+        chkEmaMas.setForeground(new java.awt.Color(10, 60, 133));
+        chkEmaMas.setText("Email conferido");
+        chkEmaMas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chkEmaMasActionPerformed(evt);
+            }
+        });
+        pnlMas.add(chkEmaMas);
+        chkEmaMas.setBounds(530, 370, 150, 20);
 
         chkMelMas.setVisible(false);
         chkMelMas.setFont(fontmed(12));
         chkMelMas.setForeground(new java.awt.Color(10, 60, 133));
         chkMelMas.setText("Melhor Data");
         pnlMas.add(chkMelMas);
-        chkMelMas.setBounds(570, 320, 150, 20);
+        chkMelMas.setBounds(660, 350, 150, 20);
 
         btnConMas.setFont(fontmed(12));
         btnConMas.setForeground(new java.awt.Color(10, 60, 133));
@@ -6850,7 +6869,7 @@ public final class main extends javax.swing.JFrame {
             }
         });
         pnlMas.add(btnConMas);
-        btnConMas.setBounds(80, 350, 100, 30);
+        btnConMas.setBounds(50, 360, 100, 30);
 
         btnVenMas.setFont(fontmed(12));
         btnVenMas.setForeground(new java.awt.Color(10, 60, 133));
@@ -6862,7 +6881,7 @@ public final class main extends javax.swing.JFrame {
             }
         });
         pnlMas.add(btnVenMas);
-        btnVenMas.setBounds(190, 310, 100, 30);
+        btnVenMas.setBounds(160, 320, 100, 30);
 
         btnGerMas.setFont(fontmed(12));
         btnGerMas.setForeground(new java.awt.Color(10, 60, 133));
@@ -6874,7 +6893,7 @@ public final class main extends javax.swing.JFrame {
             }
         });
         pnlMas.add(btnGerMas);
-        btnGerMas.setBounds(80, 310, 100, 30);
+        btnGerMas.setBounds(50, 320, 100, 30);
 
         btnCanMas.setFont(fontmed(12));
         btnCanMas.setForeground(new java.awt.Color(10, 60, 133));
@@ -6886,7 +6905,7 @@ public final class main extends javax.swing.JFrame {
             }
         });
         pnlMas.add(btnCanMas);
-        btnCanMas.setBounds(80, 390, 100, 30);
+        btnCanMas.setBounds(50, 400, 100, 30);
 
         btnParMas.setFont(fontmed(12));
         btnParMas.setForeground(new java.awt.Color(10, 60, 133));
@@ -6898,7 +6917,7 @@ public final class main extends javax.swing.JFrame {
             }
         });
         pnlMas.add(btnParMas);
-        btnParMas.setBounds(190, 350, 100, 30);
+        btnParMas.setBounds(160, 360, 100, 30);
 
         btnCopMas.setFont(fontbold(11));
         btnCopMas.setForeground(new java.awt.Color(10, 60, 133));
@@ -6916,14 +6935,14 @@ public final class main extends javax.swing.JFrame {
             }
         });
         pnlMas.add(btnCopMas);
-        btnCopMas.setBounds(820, 410, 50, 20);
+        btnCopMas.setBounds(820, 360, 50, 20);
 
         lblDetMas.setFont(fontmed(12));
         lblDetMas.setForeground(new java.awt.Color(10, 60, 133));
         lblDetMas.setText("Detalhes");
         lblDetMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         pnlMas.add(lblDetMas);
-        lblDetMas.setBounds(340, 360, 100, 20);
+        lblDetMas.setBounds(310, 360, 100, 20);
 
         txtDetMas.setBackground(new java.awt.Color(241, 241, 241));
         txtDetMas.setFont(fontmed(13));
@@ -6942,18 +6961,18 @@ public final class main extends javax.swing.JFrame {
             }
         });
         pnlMas.add(txtDetMas);
-        txtDetMas.setBounds(340, 360, 170, 20);
+        txtDetMas.setBounds(310, 360, 170, 20);
 
         sepDetMas.setForeground(new java.awt.Color(10, 60, 133));
         pnlMas.add(sepDetMas);
-        sepDetMas.setBounds(340, 380, 170, 10);
+        sepDetMas.setBounds(310, 380, 170, 10);
 
         lblNomMas.setFont(fontmed(12));
         lblNomMas.setForeground(new java.awt.Color(10, 60, 133));
         lblNomMas.setText("Nome");
         lblNomMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         pnlMas.add(lblNomMas);
-        lblNomMas.setBounds(80, 160, 70, 20);
+        lblNomMas.setBounds(50, 160, 70, 20);
 
         txtNomMas.setBackground(new java.awt.Color(241, 241, 241));
         txtNomMas.setFont(fontmed(13));
@@ -6972,26 +6991,26 @@ public final class main extends javax.swing.JFrame {
             }
         });
         pnlMas.add(txtNomMas);
-        txtNomMas.setBounds(80, 160, 190, 20);
+        txtNomMas.setBounds(50, 160, 190, 20);
 
         sepDesGerTipSer1.setForeground(new java.awt.Color(10, 60, 133));
         pnlMas.add(sepDesGerTipSer1);
-        sepDesGerTipSer1.setBounds(80, 180, 190, 10);
+        sepDesGerTipSer1.setBounds(50, 180, 190, 10);
 
         sepDesGerTipSer2.setForeground(new java.awt.Color(10, 60, 133));
         pnlMas.add(sepDesGerTipSer2);
-        sepDesGerTipSer2.setBounds(80, 180, 190, 10);
+        sepDesGerTipSer2.setBounds(50, 180, 190, 10);
 
         lblNumConMas.setFont(fontmed(12));
         lblNumConMas.setForeground(new java.awt.Color(10, 60, 133));
         lblNumConMas.setText("Número de Contato");
         lblNumConMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         pnlMas.add(lblNumConMas);
-        lblNumConMas.setBounds(340, 160, 140, 20);
+        lblNumConMas.setBounds(310, 160, 140, 20);
 
         sepDesGerTipSer3.setForeground(new java.awt.Color(10, 60, 133));
         pnlMas.add(sepDesGerTipSer3);
-        sepDesGerTipSer3.setBounds(340, 180, 170, 10);
+        sepDesGerTipSer3.setBounds(310, 180, 170, 10);
 
         txtNumConMas.setBackground(new java.awt.Color(241, 241, 241));
         txtNumConMas.setFont(fontmed(13));
@@ -7013,18 +7032,18 @@ public final class main extends javax.swing.JFrame {
             }
         });
         pnlMas.add(txtNumConMas);
-        txtNumConMas.setBounds(340, 160, 170, 20);
+        txtNumConMas.setBounds(310, 160, 170, 20);
 
         lblCpfMas.setFont(fontmed(12));
         lblCpfMas.setForeground(new java.awt.Color(10, 60, 133));
         lblCpfMas.setText("CPF");
         lblCpfMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         pnlMas.add(lblCpfMas);
-        lblCpfMas.setBounds(80, 210, 70, 20);
+        lblCpfMas.setBounds(50, 210, 70, 20);
 
         sepDesGerTipSer4.setForeground(new java.awt.Color(10, 60, 133));
         pnlMas.add(sepDesGerTipSer4);
-        sepDesGerTipSer4.setBounds(80, 230, 150, 10);
+        sepDesGerTipSer4.setBounds(50, 230, 150, 10);
 
         txtCpfMas.setBackground(new java.awt.Color(241, 241, 241));
         txtCpfMas.setFont(fontmed(13));
@@ -7049,18 +7068,18 @@ public final class main extends javax.swing.JFrame {
             }
         });
         pnlMas.add(txtCpfMas);
-        txtCpfMas.setBounds(80, 210, 150, 20);
+        txtCpfMas.setBounds(50, 210, 150, 20);
 
         lblNumAceMas.setFont(fontmed(12));
         lblNumAceMas.setForeground(new java.awt.Color(10, 60, 133));
         lblNumAceMas.setText("Número de Acesso");
         lblNumAceMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         pnlMas.add(lblNumAceMas);
-        lblNumAceMas.setBounds(340, 210, 130, 20);
+        lblNumAceMas.setBounds(310, 210, 130, 20);
 
         sepDesGerTipSer5.setForeground(new java.awt.Color(10, 60, 133));
         pnlMas.add(sepDesGerTipSer5);
-        sepDesGerTipSer5.setBounds(340, 230, 170, 10);
+        sepDesGerTipSer5.setBounds(310, 230, 170, 10);
 
         txtNumAceMas.setBackground(new java.awt.Color(241, 241, 241));
         txtNumAceMas.setFont(fontmed(13));
@@ -7082,18 +7101,18 @@ public final class main extends javax.swing.JFrame {
             }
         });
         pnlMas.add(txtNumAceMas);
-        txtNumAceMas.setBounds(340, 210, 170, 20);
+        txtNumAceMas.setBounds(310, 210, 170, 20);
 
         lblNumPorMas.setFont(fontmed(12));
         lblNumPorMas.setForeground(new java.awt.Color(10, 60, 133));
         lblNumPorMas.setText("Número Portado");
         lblNumPorMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         pnlMas.add(lblNumPorMas);
-        lblNumPorMas.setBounds(340, 260, 140, 20);
+        lblNumPorMas.setBounds(310, 260, 140, 20);
 
         sepDesGerTipSer6.setForeground(new java.awt.Color(10, 60, 133));
         pnlMas.add(sepDesGerTipSer6);
-        sepDesGerTipSer6.setBounds(340, 280, 170, 10);
+        sepDesGerTipSer6.setBounds(310, 280, 170, 10);
 
         txtNumPorMas.setBackground(new java.awt.Color(241, 241, 241));
         txtNumPorMas.setFont(fontmed(13));
@@ -7115,7 +7134,7 @@ public final class main extends javax.swing.JFrame {
             }
         });
         pnlMas.add(txtNumPorMas);
-        txtNumPorMas.setBounds(340, 260, 170, 20);
+        txtNumPorMas.setBounds(310, 260, 170, 20);
 
         rbtnMigTroMas.setVisible(false);
         btnGroup.add(rbtnMigTroMas);
@@ -7124,31 +7143,33 @@ public final class main extends javax.swing.JFrame {
         rbtnMigTroMas.setText("Conversão");
         rbtnMigTroMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         pnlMas.add(rbtnMigTroMas);
-        rbtnMigTroMas.setBounds(570, 180, 130, 21);
+        rbtnMigTroMas.setBounds(660, 210, 130, 21);
 
         btnGroup.add(rbtnAtiMas);
+        rbtnAtiMas.setVisible(false);
         rbtnAtiMas.setFont(fontmed(12));
         rbtnAtiMas.setForeground(new java.awt.Color(10, 60, 133));
         rbtnAtiMas.setSelected(true);
         rbtnAtiMas.setText("Ativação");
         rbtnAtiMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         pnlMas.add(rbtnAtiMas);
-        rbtnAtiMas.setBounds(340, 410, 90, 21);
+        rbtnAtiMas.setBounds(660, 440, 90, 21);
 
         btnGroup.add(rbtnMigMas);
+        rbtnMigMas.setVisible(false);
         rbtnMigMas.setFont(fontmed(12));
         rbtnMigMas.setForeground(new java.awt.Color(10, 60, 133));
         rbtnMigMas.setText("Migração");
         rbtnMigMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         pnlMas.add(rbtnMigMas);
-        rbtnMigMas.setBounds(430, 410, 90, 21);
+        rbtnMigMas.setBounds(660, 460, 90, 21);
 
         lblPlaMas.setFont(fontmed(12));
         lblPlaMas.setForeground(new java.awt.Color(10, 60, 133));
         lblPlaMas.setText("Plano");
         lblPlaMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         pnlMas.add(lblPlaMas);
-        lblPlaMas.setBounds(340, 310, 100, 20);
+        lblPlaMas.setBounds(310, 310, 100, 20);
 
         sepDesGerTipSer7.setForeground(new java.awt.Color(10, 60, 133));
         sepDesGerTipSer7.setOrientation(javax.swing.SwingConstants.VERTICAL);
@@ -7172,7 +7193,7 @@ public final class main extends javax.swing.JFrame {
             }
         });
         pnlMas.add(txtPlaMas);
-        txtPlaMas.setBounds(340, 310, 170, 20);
+        txtPlaMas.setBounds(310, 310, 170, 20);
 
         lblVenMas.setBackground(new java.awt.Color(241, 241, 241));
         lblVenMas.setFont(fontmed(12));
@@ -7180,11 +7201,11 @@ public final class main extends javax.swing.JFrame {
         lblVenMas.setText("Vencimento");
         lblVenMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         pnlMas.add(lblVenMas);
-        lblVenMas.setBounds(80, 260, 80, 20);
+        lblVenMas.setBounds(50, 260, 80, 20);
 
         sepDesGerTipSer8.setForeground(new java.awt.Color(10, 60, 133));
         pnlMas.add(sepDesGerTipSer8);
-        sepDesGerTipSer8.setBounds(80, 280, 110, 10);
+        sepDesGerTipSer8.setBounds(50, 280, 110, 10);
 
         txtVenMas.setBackground(new java.awt.Color(241, 241, 241));
         txtVenMas.setFont(fontmed(13));
@@ -7206,11 +7227,11 @@ public final class main extends javax.swing.JFrame {
             }
         });
         pnlMas.add(txtVenMas);
-        txtVenMas.setBounds(80, 260, 110, 20);
+        txtVenMas.setBounds(50, 260, 110, 20);
 
         sepDesGerTipSer9.setForeground(new java.awt.Color(10, 60, 133));
         pnlMas.add(sepDesGerTipSer9);
-        sepDesGerTipSer9.setBounds(340, 330, 170, 10);
+        sepDesGerTipSer9.setBounds(310, 330, 170, 10);
 
         jScrollPane1.setBackground(new java.awt.Color(240, 240, 240));
         jScrollPane1.setBorder(null);
@@ -7228,7 +7249,30 @@ public final class main extends javax.swing.JFrame {
         jScrollPane1.setViewportView(txtAreMas);
 
         pnlMas.add(jScrollPane1);
-        jScrollPane1.setBounds(820, 110, 300, 290);
+        jScrollPane1.setBounds(820, 110, 300, 240);
+
+        btnGroup4.add(rbtnGuiMas);
+        rbtnGuiMas.setFont(fontmed(12));
+        rbtnGuiMas.setForeground(new java.awt.Color(10, 60, 133));
+        rbtnGuiMas.setSelected(true);
+        rbtnGuiMas.setText("Guilherme");
+        rbtnGuiMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        rbtnGuiMas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rbtnGuiMasActionPerformed(evt);
+            }
+        });
+        pnlMas.add(rbtnGuiMas);
+        rbtnGuiMas.setBounds(530, 150, 90, 21);
+
+        chkDebMas.setVisible(false);
+        btnGroup4.add(rbtnFerMas);
+        rbtnFerMas.setFont(fontmed(12));
+        rbtnFerMas.setForeground(new java.awt.Color(10, 60, 133));
+        rbtnFerMas.setText("Fernando");
+        rbtnFerMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        pnlMas.add(rbtnFerMas);
+        rbtnFerMas.setBounds(530, 180, 90, 21);
 
         chkDebMas.setVisible(false);
         btnGroup4.add(chkDebMas);
@@ -7237,7 +7281,7 @@ public final class main extends javax.swing.JFrame {
         chkDebMas.setText("Débito Automático");
         chkDebMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         pnlMas.add(chkDebMas);
-        chkDebMas.setBounds(570, 250, 170, 21);
+        chkDebMas.setBounds(660, 280, 170, 21);
 
         chkCarMas.setVisible(false);
         btnGroup4.add(chkCarMas);
@@ -7246,17 +7290,16 @@ public final class main extends javax.swing.JFrame {
         chkCarMas.setText("Cartão de Crédito");
         chkCarMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         pnlMas.add(chkCarMas);
-        chkCarMas.setBounds(570, 280, 170, 21);
+        chkCarMas.setBounds(660, 310, 170, 21);
 
         btnGroup4.add(chkBolMas);
         chkBolMas.setVisible(false);
         chkBolMas.setFont(fontmed(12));
         chkBolMas.setForeground(new java.awt.Color(10, 60, 133));
-        chkBolMas.setSelected(true);
         chkBolMas.setText("Boleto");
         chkBolMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         pnlMas.add(chkBolMas);
-        chkBolMas.setBounds(570, 220, 130, 21);
+        chkBolMas.setBounds(660, 250, 130, 21);
 
         lblConMas.setEditable(false);
         lblConMas.setBackground(new java.awt.Color(241, 241, 241));
@@ -7272,13 +7315,59 @@ public final class main extends javax.swing.JFrame {
         lblConMas.setSelectionEnd(0);
         lblConMas.setSelectionStart(0);
         pnlMas.add(lblConMas);
-        lblConMas.setBounds(80, 430, 430, 30);
+        lblConMas.setBounds(50, 440, 240, 30);
         lblConMas.getAccessibleContext().setAccessibleName("");
 
         pnlMas.add(txtGerado);
-        txtGerado.setBounds(420, 460, 64, 22);
+        txtGerado.setBounds(790, 470, 64, 22);
         pnlMas.add(txtContratoGerado);
-        txtContratoGerado.setBounds(340, 460, 64, 22);
+        txtContratoGerado.setBounds(790, 440, 64, 22);
+
+        rbtnMigTroMas.setVisible(false);
+        btnGroup.add(rbtnSurMas);
+        rbtnSurMas.setFont(fontmed(12));
+        rbtnSurMas.setForeground(new java.awt.Color(10, 60, 133));
+        rbtnSurMas.setText("Surf Telecom");
+        rbtnSurMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        rbtnSurMas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rbtnSurMasActionPerformed(evt);
+            }
+        });
+        pnlMas.add(rbtnSurMas);
+        rbtnSurMas.setBounds(530, 320, 120, 20);
+
+        rbtnMigTroMas.setVisible(false);
+        btnGroup.add(rbtnAlgMas);
+        rbtnAlgMas.setFont(fontmed(12));
+        rbtnAlgMas.setForeground(new java.awt.Color(10, 60, 133));
+        rbtnAlgMas.setText("Algar Telecom");
+        rbtnAlgMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        rbtnAlgMas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rbtnAlgMasActionPerformed(evt);
+            }
+        });
+        pnlMas.add(rbtnAlgMas);
+        rbtnAlgMas.setBounds(530, 230, 130, 20);
+
+        rbtnMigTroMas.setVisible(false);
+        btnGroup.add(rbtnClaMas);
+        rbtnClaMas.setFont(fontmed(12));
+        rbtnClaMas.setForeground(new java.awt.Color(10, 60, 133));
+        rbtnClaMas.setText("Claro");
+        rbtnClaMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        pnlMas.add(rbtnClaMas);
+        rbtnClaMas.setBounds(530, 290, 100, 20);
+
+        rbtnMigTroMas.setVisible(false);
+        btnGroup.add(rbtnVivMas);
+        rbtnVivMas.setFont(fontmed(12));
+        rbtnVivMas.setForeground(new java.awt.Color(10, 60, 133));
+        rbtnVivMas.setText("Vivo");
+        rbtnVivMas.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        pnlMas.add(rbtnVivMas);
+        rbtnVivMas.setBounds(530, 260, 100, 20);
 
         pnlPrincipal.add(pnlMas, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 1200, 510));
 
@@ -9774,14 +9863,16 @@ public final class main extends javax.swing.JFrame {
 
         btnCopMas.setVisible(false);
 
-        lblNomMas.setLocation(80, 160);
-        lblCpfMas.setLocation(80, 210);
-        lblVenMas.setLocation(80, 260);
-        lblNumConMas.setLocation(340, 160);
-        lblNumAceMas.setLocation(340, 210);
-        lblNumPorMas.setLocation(340, 260);
-        lblPlaMas.setLocation(340, 310);
-        lblDetMas.setLocation(340, 360);
+        rbtnGuiMas.setSelected(true);
+        
+        lblNomMas.setLocation(50, 160);
+        lblCpfMas.setLocation(50, 210);
+        lblVenMas.setLocation(50, 260);
+        lblNumConMas.setLocation(310, 160);
+        lblNumAceMas.setLocation(310, 210);
+        lblNumPorMas.setLocation(310, 260);
+        lblPlaMas.setLocation(310, 310);
+        lblDetMas.setLocation(310, 360);
 
         pnlContent.setVisible(false);
         pnlMas.setVisible(true);
@@ -12703,6 +12794,7 @@ public final class main extends javax.swing.JFrame {
     }//GEN-LAST:event_txtDatIniRelKeyReleased
 
     private void btnGerMasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGerMasActionPerformed
+
         int resp = JOptionPane.showOptionDialog(null, "Adicionar plano à contagem?", "Máscara", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, new String[]{"Sim", "Não"}, "Sim");
 
         if (resp == JOptionPane.YES_OPTION) {
@@ -12782,41 +12874,77 @@ public final class main extends javax.swing.JFrame {
 
         }
 
-        String nome = txtNomMas.getText();
-        String cpf = txtCpfMas.getText();
-        String contato = txtNumConMas.getText();
-        String acesso = txtNumAceMas.getText();
-        String servico = "Ativação ( X )\nMigração (    )\nPortabilidade (    )\n";
-        String port = "\n*Portabilidade*"
-                + "\nNúmero provisório:"
-                + "\nNúmero portado:\n";
+        String vendedor = "Guilherme";
+//        String nome = txtNomMas.getText();
+//        String cpf = txtCpfMas.getText();
+//        String contato = txtNumConMas.getText();
+//        String acesso = txtNumAceMas.getText();
+//        String servico = "Ativação ( X )\nMigração (    )\nPortabilidade (    )\n";
+        String emailconferido = "Não";
+//        String port = "\n*Portabilidade*"
+//                + "\nNúmero provisório:"
+//                + "\nNúmero portado:\n";
 
+        String port = "Sim";
+//
+        String operadoraorigem = "";
         String plano = txtPlaMas.getText();
-        String venc = txtVenMas.getText();
 
-        if (rbtnMigMas.isSelected()) {
-            servico = "Ativação (    )\nMigração ( X )\nPortabilidade (    )\n";
+        if (rbtnFerMas.isSelected()) {
+            vendedor = "Fernando";
         }
 
-        if (!"".equals(txtNumPorMas.getText())) {
-            servico = "Ativação (    )\nMigração (    )\nPortabilidade ( X )\n";
-            port = "\n*Portabilidade*"
-                    + "\nNúmero provisório: " + acesso
-                    + "\nNúmero portado: " + txtNumPorMas.getText() + "\n";
+        if (rbtnAlgMas.isSelected()) {
+            operadoraorigem = "Algar Telecom";
+        } else if (rbtnClaMas.isSelected()) {
+            operadoraorigem = "Claro";
+        } else if (rbtnVivMas.isSelected()) {
+            operadoraorigem = "Vivo";
+        } else if (rbtnSurMas.isSelected()) {
+            operadoraorigem = "Surf Telecom";
         }
 
+//        String venc = txtVenMas.getText();
+//
+//        if (rbtnMigMas.isSelected()) {
+//            servico = "Ativação (    )\nMigração ( X )\nPortabilidade (    )\n";
+//        }
+//
+//        if (!"".equals(txtNumPorMas.getText())) {
+//            servico = "Ativação (    )\nMigração (    )\nPortabilidade ( X )\n";
+//            port = "\n*Portabilidade*"
+//                    + "\nNúmero provisório: " + acesso
+//                    + "\nNúmero portado: " + txtNumPorMas.getText() + "\n";
+//        }
+        if (operadoraorigem.equals("") || txtNumPorMas.getText().equals("")) {
+            port = "Não";
+            operadoraorigem = "";           
+        }
+
+        if (chkEmaMas.isSelected()) {
+            emailconferido = "Sim";
+        }
+
+//        txtAreMas.setText(
+//                "Nome do PDV: Empório Cell\n"
+//                + "Nome do Vendedor: Guilherme\n"
+//                + "Nome do Cliente: " + nome + "\n"
+//                + "CPF do cliente: " + cpf + "\n"
+//                + "Telefone de Contato: " + contato + "\n"
+//                + "Número do acesso: " + acesso + "\n"
+//                + "\n*Ativação ou Migração*\n"
+//                + servico
+//                + port
+//                + "\nQual Plano Foi Vendido: " + plano
+//                + "\n\nData de Vencimento: " + venc
+//        );
         txtAreMas.setText(
-                "Nome do PDV: Empório Cell\n"
-                + "Nome do Vendedor: Guilherme\n"
-                + "Nome do Cliente: " + nome + "\n"
-                + "CPF do cliente: " + cpf + "\n"
-                + "Telefone de Contato: " + contato + "\n"
-                + "Número do acesso: " + acesso + "\n"
-                + "\n*Ativação ou Migração*\n"
-                + servico
-                + port
-                + "\nQual Plano Foi Vendido: " + plano
-                + "\n\nData de Vencimento: " + venc
+                "Vendedor: " + vendedor + "\n"
+                + "PDV: Empório Cell Frutal\n"
+                + "Produto: " + plano + "\n"
+                + "Portabilidade: " + port + "\n"
+                + "Operadora de origem: " + operadoraorigem + "\n"
+                + "E-mail conferido: " + emailconferido + "\n"
         );
 
 //        String nome = txtNomMas.getText();
@@ -18412,6 +18540,22 @@ public final class main extends javax.swing.JFrame {
     private void txtDetCadVenKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDetCadVenKeyTyped
         // TODO add your handling code here:
     }//GEN-LAST:event_txtDetCadVenKeyTyped
+
+    private void rbtnSurMasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbtnSurMasActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_rbtnSurMasActionPerformed
+
+    private void chkEmaMasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkEmaMasActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_chkEmaMasActionPerformed
+
+    private void rbtnAlgMasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbtnAlgMasActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_rbtnAlgMasActionPerformed
+
+    private void rbtnGuiMasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbtnGuiMasActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_rbtnGuiMasActionPerformed
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> {
             FlatLightLaf.setup();
@@ -18519,6 +18663,7 @@ public final class main extends javax.swing.JFrame {
     private javax.swing.JRadioButton chkCarMas;
     private javax.swing.JCheckBox chkCus;
     private javax.swing.JRadioButton chkDebMas;
+    private javax.swing.JCheckBox chkEmaMas;
     private javax.swing.JCheckBox chkGarOs;
     private javax.swing.JCheckBox chkMelMas;
     private javax.swing.JCheckBox chkVarCorCadEst;
@@ -18718,6 +18863,7 @@ public final class main extends javax.swing.JFrame {
     private javax.swing.JRadioButton rbtnAceCadEst;
     private javax.swing.JRadioButton rbtnAceConEst;
     private javax.swing.JRadioButton rbtnAceGerEst;
+    private javax.swing.JRadioButton rbtnAlgMas;
     private javax.swing.JRadioButton rbtnAssCadEnt;
     private javax.swing.JRadioButton rbtnAssGerTipSer;
     private javax.swing.JRadioButton rbtnAssIteCadEnt;
@@ -18737,10 +18883,13 @@ public final class main extends javax.swing.JFrame {
     private javax.swing.JRadioButton rbtnChiGerEst;
     private javax.swing.JRadioButton rbtnChiIteCadEnt;
     private javax.swing.JRadioButton rbtnChiIteGerEnt;
+    private javax.swing.JRadioButton rbtnClaMas;
     private javax.swing.JRadioButton rbtnCreCadEnt;
     private javax.swing.JRadioButton rbtnDebCadEnt;
     private javax.swing.JRadioButton rbtnDinCadEnt;
     private javax.swing.JRadioButton rbtnDinGerEnt;
+    private javax.swing.JRadioButton rbtnFerMas;
+    private javax.swing.JRadioButton rbtnGuiMas;
     private javax.swing.JRadioButton rbtnMigMas;
     private javax.swing.JRadioButton rbtnMigTroMas;
     private javax.swing.JRadioButton rbtnOutGerTipSer;
@@ -18755,6 +18904,7 @@ public final class main extends javax.swing.JFrame {
     private javax.swing.JRadioButton rbtnSerCadEnt;
     private javax.swing.JRadioButton rbtnSerRel;
     private javax.swing.JRadioButton rbtnSerTimTipSer;
+    private javax.swing.JRadioButton rbtnSurMas;
     private javax.swing.JRadioButton rbtnTimGerTipSer;
     private javax.swing.JRadioButton rbtnTodRel;
     private javax.swing.JRadioButton rbtnTroPlaCadEnt;
@@ -18762,6 +18912,7 @@ public final class main extends javax.swing.JFrame {
     private javax.swing.JRadioButton rbtnVenCadEnt;
     private javax.swing.JRadioButton rbtnVenRel;
     private javax.swing.JRadioButton rbtnVenRel1;
+    private javax.swing.JRadioButton rbtnVivMas;
     private javax.swing.JScrollPane scrCadEst;
     private javax.swing.JScrollPane scrConDes;
     private javax.swing.JScrollPane scrConEnt;
