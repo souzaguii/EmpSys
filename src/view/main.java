@@ -9865,6 +9865,8 @@ public final class main extends javax.swing.JFrame {
 
         rbtnGuiMas.setSelected(true);
         
+        chkEmaMas.setSelected(false);
+        
         lblNomMas.setLocation(50, 160);
         lblCpfMas.setLocation(50, 210);
         lblVenMas.setLocation(50, 260);
